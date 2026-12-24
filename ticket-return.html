@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151614">
+<title>TicketR — ค้นหาคอนเสิร์ตที่ใช่</title>
+<meta name="description" content="ค้นหาและเลือกซื้อบัตรคอนเสิร์ต พร้อมดูสถานที่ โซนบัตร และนโยบายคืนบัตรของแต่ละงาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f5f4ef;
+  --paper-deep:#ebe9e1;
+  --ink:#191a18;
+  --ink-soft:#555750;
+  --line:#d8d8cf;
+  --card:#fffefa;
+  --night:#151614;
+  --night-soft:#242622;
+  --night-muted:#c2c2b9;
+  --accent:#df503b;
+  --accent-dark:#a93222;
+  --accent-bright:#ff8974;
+  --green:#245a47;
+  --radius:18px;
+  --gutter:clamp(18px,5vw,76px);
+  --measure:66ch;
+  --ease:cubic-bezier(.23,1,.32,1);
+  font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65}
+button,input,select{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{cursor:pointer}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.14;text-wrap:balance}
+h1,h2,.display{font-family:Manrope,"IBM Plex Sans Thai",sans-serif;font-weight:800;letter-spacing:-.045em}
+h1{font-size:clamp(2.8rem,6.6vw,6.25rem)}
+h2{font-size:clamp(1.9rem,4vw,3.3rem)}
+h3{font-size:1.2rem}
+p{ text-wrap:pretty }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1440px,100%);margin:0 auto;padding-inline:var(--gutter)}
+.site-header{position:relative;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 1.26rem Manrope,sans-serif;letter-spacing:-.055em}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:10px;font:800 1rem Manrope,sans-serif;transform:rotate(-5deg)}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,3vw,38px);font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--accent-dark)}
+.nav-cta{padding:9px 16px;border:1px solid var(--ink);border-radius:999px;text-decoration:none!important;color:var(--ink)!important;font-weight:600}
+.hero{background:var(--night);color:#f5f4ef;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 52%;width:48%;opacity:.42;background:radial-gradient(ellipse at 68% 47%,rgba(223,80,59,.24),transparent 58%),linear-gradient(112deg,transparent 38%,rgba(255,255,255,.04) 38.2%,transparent 38.8%)}
+.hero-inner{position:relative;min-height:560px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);align-items:center;gap:36px;padding-block:clamp(58px,8vw,112px)}
+.hero-copy{max-width:720px}
+.hero-carousel{min-height:235px}
+.hero-slide{transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.hero-slide.is-changing{opacity:0;transform:translateY(8px)}
+.hero-slide .eyebrow{color:var(--accent-bright)}
+.hero-slide h1{max-width:13ch;font-size:clamp(2.7rem,5.6vw,5.5rem)}
+.hero-slide h1 span{display:block;color:var(--accent-bright)}
+.hero-slide-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-slide-meta span{padding:5px 11px;border:1px solid #52534e;border-radius:999px;color:#dfdfd6;font-size:.81rem}
+.hero-slide-action{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:var(--accent-bright);font-weight:700;text-decoration:none}
+.hero-slide-action:hover{color:#ffb5a6}
+.hero-carousel-controls{display:flex;align-items:center;gap:9px;margin-top:18px}
+.carousel-arrow{width:36px;height:36px;display:grid;place-items:center;border:1px solid #55564f;border-radius:50%;background:transparent;color:#f5f4ef;font-size:1.15rem}
+.carousel-arrow:hover:not(:disabled){border-color:var(--accent-bright);color:var(--accent-bright)}
+.carousel-arrow:disabled{opacity:.35;cursor:not-allowed}
+.carousel-dots{display:flex;align-items:center;gap:7px;margin-inline:4px}
+.carousel-dot{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#77786e;transition:width .18s var(--ease),background .18s}
+.carousel-dot[aria-current="true"]{width:24px;background:var(--accent-bright)}
+.carousel-position{margin-left:3px;color:#c2c2b9;font:600 .76rem Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.hero-copy .search-panel{margin-top:22px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px;font:700 .75rem Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent-bright)}
+.hero h1{max-width:12ch;font-size:clamp(3.2rem,7vw,6.8rem)}
+.hero h1 span{color:var(--accent-bright)}
+.hero-lede{max-width:52ch;margin-top:22px;color:#d0d0c8;font-size:1.05rem}
+.search-panel{display:flex;align-items:center;gap:10px;max-width:610px;margin-top:34px;padding:8px 8px 8px 16px;border:1px solid #52534e;border-radius:14px;background:#22231f;box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.search-panel svg{flex:none;color:#b9bbb2}
+.search-panel input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;padding:9px 2px}
+.search-panel input::placeholder{color:#aaa99f}
+.search-panel button{flex:none;border:0;border-radius:9px;background:var(--accent-bright);color:#28130f;padding:11px 17px;font-weight:700}
+.search-panel button:hover{background:#ff9c89}
+.hero-note{margin-top:13px;font-size:.81rem;color:#aaa99f}
+.hero-feature{position:relative;justify-self:end;width:min(100%,520px);padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.06);box-shadow:0 32px 80px rgba(0,0,0,.26);transform:rotate(1.5deg)}
+.hero-feature .artwork{height:310px;border-radius:14px}
+.feature-caption{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:18px 4px 3px}
+.feature-caption .label{font-size:.75rem;color:#bebeb5}
+.feature-caption h2{margin-top:4px;font:700 1.35rem "IBM Plex Sans Thai",sans-serif;letter-spacing:-.02em}
+.feature-caption .feature-date{flex:none;text-align:right;font-size:.85rem;color:#e5e3db}
+.feature-caption a{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--accent-bright);font-size:.86rem;font-weight:600;text-decoration:none}
+.artwork{--art-a:#e4563f;--art-b:#792f4e;--art-c:#f0b660;position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:linear-gradient(142deg,var(--art-b),#171a1a 72%);color:white}
+.artwork::before{content:"";position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(255,255,255,.38);border-radius:50%;transform:translate(28%,-15%)}
+.artwork::after{content:"";position:absolute;width:55%;height:130%;left:10%;top:-20%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 30.5%,transparent 31.4%,transparent 56%,rgba(255,255,255,.09) 56.5%,transparent 57%);transform:rotate(16deg)}
+.artwork[data-art="1"]{--art-a:#ee8e44;--art-b:#3c4943;--art-c:#d5c87c;background:linear-gradient(150deg,#263a36,#a3543f)}
+.artwork[data-art="2"]{--art-a:#74a8a0;--art-b:#293a50;--art-c:#efad61;background:linear-gradient(145deg,#28324d,#70515e)}
+.artwork[data-art="3"]{--art-a:#d77eaa;--art-b:#3e294c;--art-c:#f4c274;background:linear-gradient(135deg,#3b2948,#a3464d)}
+.artwork .art-disc{position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f1e4c7 0 4%,var(--art-a) 4.5% 7%,transparent 7.5%),repeating-radial-gradient(circle at 50% 50%,transparent 0 14px,rgba(255,255,255,.25) 15px 16px),linear-gradient(135deg,var(--art-a),var(--art-b));transform:translate(24%,4%) rotate(-18deg);box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.artwork .art-disc::after{content:"";position:absolute;inset:16%;border:1px solid rgba(255,255,255,.46);border-radius:50%}
+.artwork .art-lines{position:absolute;left:7%;right:7%;top:16%;height:70%;border-left:2px solid rgba(255,255,255,.72);border-right:2px solid rgba(255,255,255,.4);transform:skewY(-16deg);opacity:.62}
+.artwork .art-orb{position:absolute;left:12%;bottom:16%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff6d8,var(--art-c) 15%,var(--art-a) 62%,#7a3d45);box-shadow:14px 20px 34px rgba(0,0,0,.32)}
+.artwork .art-title{position:absolute;z-index:1;left:7%;bottom:7%;right:8%;font:800 clamp(1.2rem,3vw,2.4rem) Manrope,"IBM Plex Sans Thai",sans-serif;letter-spacing:-.06em;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.artwork .art-index{position:absolute;z-index:1;right:7%;top:7%;font:700 .72rem Manrope,sans-serif;letter-spacing:.15em}
+.artwork-photo>img{width:100%;height:100%;object-fit:cover}
+.photo-gallery-section{background:var(--paper-deep)}
+.photo-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photo-gallery-grid figure{margin:0;overflow:hidden;border-radius:var(--radius);background:var(--night)}
+.photo-gallery-grid img{width:100%;height:clamp(220px,32vw,460px);object-fit:cover}
+.photo-gallery-grid figcaption{padding:10px 14px;color:#e5e3db;font-size:.82rem}
+.seat-map-section{background:#eeede7}
+.seat-map-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(280px,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.seat-map-copy p{max-width:48ch;margin-top:12px;color:var(--ink-soft)}
+.seat-map-frame{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.seat-map-frame img{width:auto;max-width:100%;max-height:680px;margin:0 auto;object-fit:contain}
+.seat-map-frame a{display:inline-flex;margin-top:12px;color:var(--accent-dark);font-weight:600;text-decoration:none}
+.seat-map-caption{margin-top:12px;color:var(--ink-soft);font-size:.8rem}
+.section{padding-block:clamp(62px,8vw,112px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.section-head p{max-width:48ch;color:var(--ink-soft);margin-top:10px}
+.section-kicker{display:block;margin-bottom:12px;color:var(--accent-dark);font:700 .73rem Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.directory-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.result-count{font-size:.9rem;color:var(--ink-soft)}
+.month-select{min-width:185px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 38px 10px 13px}
+.event-grid{display:grid;gap:14px}
+.event-row{display:grid;grid-template-columns:104px minmax(0,1fr) minmax(190px,.4fr) 44px;align-items:center;gap:22px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.event-row:hover{transform:translateY(-2px);border-color:#a8a89d;box-shadow:0 12px 32px rgba(31,31,25,.07)}
+.event-row .artwork{height:100px;border-radius:10px}
+.event-row .artwork .art-title{font-size:.92rem}
+.event-row .artwork .art-disc{width:74%}
+.event-row .artwork .art-index{font-size:.52rem}
+.event-date{font:700 .72rem Manrope,sans-serif;letter-spacing:.07em;color:var(--accent-dark);text-transform:uppercase}
+.event-row h3{margin-top:5px;font:700 1.24rem "IBM Plex Sans Thai",sans-serif;letter-spacing:-.025em}
+.event-meta{margin-top:5px;color:var(--ink-soft);font-size:.86rem}
+.event-price{font:700 .97rem Manrope,sans-serif;text-align:right;white-space:nowrap}
+.event-price small{display:block;color:var(--ink-soft);font:400 .78rem "IBM Plex Sans Thai",sans-serif}
+.row-arrow{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:1.2rem}
+.event-tag{display:inline-flex;vertical-align:middle;align-items:center;margin-left:7px;padding:2px 8px;border-radius:99px;background:#f7e2dc;color:#873125;font-size:.69rem;font-weight:600}
+.empty-state{padding:34px 22px;border:1px dashed #b6b5aa;border-radius:16px;color:var(--ink-soft);text-align:center}
+.error-state{color:#762a20}
+.policy-section{background:#e8e7df}
+.policy-layout{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr);gap:clamp(34px,7vw,98px);align-items:start}
+.policy-intro{position:sticky;top:24px}
+.policy-intro p{max-width:42ch;margin-top:16px;color:var(--ink-soft)}
+.policy-list{border-top:1px solid #c8c8be}
+.policy-item{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid #c8c8be}
+.policy-no{font:800 1.7rem Manrope,sans-serif;color:var(--accent-dark);letter-spacing:-.06em}
+.policy-item h3{font-size:1.12rem}
+.policy-item p{max-width:58ch;margin-top:7px;color:var(--ink-soft);font-size:.92rem}
+.policy-note{margin-top:22px;font-size:.8rem;color:var(--ink-soft)}
+.how-section{background:var(--night);color:#f5f4ef}
+.how-section .section-head p{color:#c2c2b9}
+.steps-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #44453e}
+.step{padding:24px 24px 4px 0}
+.step:not(:last-child){border-right:1px solid #44453e;margin-right:24px}
+.step b{display:block;color:var(--accent-bright);font:700 .76rem Manrope,sans-serif;letter-spacing:.12em}
+.step h3{margin-top:12px}
+.step p{max-width:36ch;margin-top:8px;color:#c2c2b9;font-size:.9rem}
+.site-footer{background:var(--night);border-top:1px solid #393a35;color:#c2c2b9;padding-block:28px}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:.8rem}
+.footer-row .brand{color:#f5f4ef;font-size:1rem}
+
+/* Event detail */
+.detail-top{padding-top:28px}
+.back-link{display:inline-flex;align-items:center;gap:8px;margin-bottom:26px;color:var(--ink-soft);text-decoration:none;font-weight:600}
+.back-link:hover{color:var(--accent-dark)}
+.detail-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(26px,5vw,66px);align-items:center;padding-bottom:42px}
+.detail-title{max-width:15ch;font-size:clamp(2.6rem,6vw,5.6rem)}
+.detail-artwork .artwork{height:350px;border-radius:var(--radius);box-shadow:0 24px 54px rgba(33,34,29,.18)}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.detail-chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.42);font-size:.85rem}
+.detail-description{max-width:var(--measure);margin-top:18px;color:var(--ink-soft)}
+.detail-actions{display:flex;gap:12px;align-items:center;margin-top:24px}
+.button-primary,.button-secondary{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:11px 18px;border:1px solid transparent;border-radius:10px;text-decoration:none;font-weight:700;transition:transform .16s var(--ease),background .16s}
+.button-primary{background:var(--accent);color:#fff}
+.button-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.button-secondary{border-color:var(--line);background:var(--card)}
+.venue-section{background:var(--night);color:#f5f4ef;overflow:hidden}
+.venue-layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(28px,6vw,82px);align-items:center}
+.venue-copy .section-kicker{color:var(--accent-bright)}
+.venue-copy p{max-width:43ch;margin-top:16px;color:#c2c2b9}
+.venue-name{margin-top:20px;font-size:1.16rem;font-weight:600}
+.venue-caption{margin-top:5px;color:#a8aaa1;font-size:.82rem}
+.venue-controls{display:flex;align-items:center;gap:10px;margin-top:24px}
+.venue-controls button{border:1px solid #54564e;border-radius:999px;background:#242622;color:#f5f4ef;padding:8px 13px;font-size:.82rem}
+.venue-controls button:hover{border-color:var(--accent-bright)}
+.venue-visual{position:relative;perspective:1000px;padding:20px 0}
+.venue-visual::before{content:"";position:absolute;inset:18% 0;background:radial-gradient(ellipse,rgba(223,80,59,.18),transparent 64%);pointer-events:none}
+.venue-model{position:relative;width:min(100%,720px);margin:auto;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .4s var(--ease)}
+.venue-model svg{width:100%;filter:drop-shadow(0 26px 26px rgba(0,0,0,.26))}
+.venue-model.is-rotated{transform:rotateX(8deg) rotateY(-12deg)}
+.venue-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:8px;color:#c2c2b9;font-size:.78rem}
+.venue-legend span{display:inline-flex;align-items:center;gap:7px}
+.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.ticket-section{background:var(--paper)}
+.ticket-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(315px,.75fr);gap:clamp(28px,5vw,64px);align-items:start}
+.zone-list{display:grid;gap:10px}
+.zone-option{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 18px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--card);transition:border-color .15s,background .15s,transform .15s}
+.zone-option:hover{border-color:#99998f;transform:translateY(-1px)}
+.zone-option[aria-pressed=true]{border:2px solid var(--accent);background:#fffaf6;padding:15px 17px}
+.zone-option:disabled{opacity:.55;cursor:not-allowed}
+.zone-option strong{display:block;font-size:1rem}
+.zone-option small{display:block;margin-top:3px;color:var(--ink-soft)}
+.zone-option .zone-price{font:700 1.12rem Manrope,sans-serif;text-align:right}
+.zone-option .zone-price small{font:400 .76rem "IBM Plex Sans Thai",sans-serif}
+.zone-empty{padding:20px;border-radius:12px;background:var(--paper-deep);color:var(--ink-soft)}
+.checkout-card{position:sticky;top:20px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 16px 40px rgba(31,31,25,.06)}
+.checkout-card h3{font-size:1.3rem}
+.checkout-help{margin-top:6px;color:var(--ink-soft);font-size:.84rem}
+.selected-zone{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--paper);font-weight:600}
+.quantity-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+.quantity-row span:first-child{margin-right:auto}
+.quantity-row button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.quantity-row output{min-width:2ch;text-align:center;font:700 1.1rem Manrope,sans-serif}
+.attendee-fields{display:grid;gap:12px;margin-top:17px}
+.attendee-fields label{display:block;margin-bottom:4px;font-size:.8rem;color:var(--ink-soft)}
+.attendee-fields input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.checkout-summary{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.summary-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.summary-row.total{margin-top:5px;font:700 1.55rem Manrope,sans-serif}
+.refund-note{margin-top:10px;padding:11px 12px;border-radius:9px;background:#edf3ed;color:#315b45;font-size:.81rem}
+.refund-note strong{font-weight:700}
+.policy-agree{display:flex;align-items:flex-start;gap:10px;margin-top:15px;font-size:.82rem}
+.policy-agree input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:var(--accent-dark)}
+.checkout-error{min-height:1.35em;margin-top:10px;color:#a93222;font-size:.82rem}
+.checkout-submit{width:100%;min-height:48px;margin-top:5px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+.checkout-submit:hover:not(:disabled){background:var(--accent-dark)}
+.checkout-submit:disabled{opacity:.45;cursor:not-allowed}
+.return-policy-banner{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper-deep)}
+.return-policy-banner p{max-width:58ch;color:var(--ink-soft);font-size:.88rem}
+.return-policy-banner strong{color:var(--ink)}
+.loading{padding:42px;text-align:center;color:var(--ink-soft)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Secure payment dialog */
+.payment-dialog{width:min(620px,calc(100vw - 28px));max-height:min(90vh,820px);padding:0;border:1px solid #d8d8cf;border-radius:20px;background:#fffefa;color:#191a18;box-shadow:0 24px 90px rgba(0,0,0,.42)}
+.payment-dialog::backdrop{background:rgba(15,16,14,.76);backdrop-filter:blur(6px)}
+.payment-inner{max-height:min(90vh,820px);overflow:auto;padding:clamp(20px,4vw,30px)}
+.payment-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.payment-head .eyebrow{margin-bottom:5px;color:var(--accent-dark);font-size:.7rem;letter-spacing:.15em}
+.payment-head h2{font:800 1.7rem Manrope,"IBM Plex Sans Thai",sans-serif}
+.payment-close{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#f0efe9;font-size:1.4rem}
+.payment-summary{display:grid;grid-template-columns:1fr auto;gap:7px 16px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.payment-summary .k{color:var(--ink-soft);font-size:.84rem}
+.payment-summary .v{text-align:right;font-weight:600}
+.payment-summary .grand{border-top:1px dashed var(--line);padding-top:8px;margin-top:3px;font-size:1.08rem}
+.payment-dialog label{display:block;margin:14px 0 5px;font-weight:600}
+.payment-dialog input[type=email]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
+.payment-choices{display:grid;gap:10px;margin:17px 0 0;padding:0;border:0}
+.payment-choices legend{font-weight:600;margin-bottom:6px}
+.payment-choice{display:flex!important;align-items:center;gap:12px;margin:0!important;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer}
+.payment-choice input{width:18px;height:18px;flex:none;accent-color:var(--accent-dark)}
+.payment-choice span{display:flex;flex-direction:column}
+.payment-choice small{font-weight:400;color:var(--ink-soft)}
+.payment-message{min-height:1.5em;margin:12px 0;color:#a93222;font-size:.88rem}
+.payment-continue{width:100%;padding:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+.payment-continue:disabled{opacity:.5;cursor:not-allowed}
+.stripe-checkout{min-height:240px;padding-top:4px}
+.payment-result{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.payment-result h3{margin-bottom:8px}
+.payment-result ul{padding-left:22px;overflow-wrap:anywhere}
+.payment-dialog [hidden]{display:none!important}
+.payment-alt{margin-top:12px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-weight:600}
+.policy-dialog{width:min(560px,calc(100vw - 28px));max-height:min(86vh,760px);padding:0;border:1px solid #d8d8cf;border-radius:20px;background:#fffefa;color:#191a18;box-shadow:0 24px 90px rgba(0,0,0,.42)}
+.policy-dialog::backdrop{background:rgba(15,16,14,.68);backdrop-filter:blur(5px)}
+.policy-dialog-inner{max-height:min(86vh,760px);overflow:auto;padding:clamp(20px,4vw,30px)}
+.policy-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
+.policy-dialog-head .eyebrow{margin-bottom:5px;color:var(--accent-dark);font-size:.7rem;letter-spacing:.15em}
+.policy-dialog-head h2{font:800 1.65rem Manrope,"IBM Plex Sans Thai",sans-serif}
+.policy-dialog-event{margin:0 0 18px;color:var(--ink-soft);font-size:.9rem}
+.policy-detail-list{display:grid;gap:10px}
+.policy-detail-item{padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.policy-detail-item h3{font-size:1rem}
+.policy-detail-item p{margin-top:5px;color:var(--ink-soft);font-size:.88rem}
+.policy-dialog-note{margin-top:14px;color:var(--ink-soft);font-size:.78rem}
+.policy-dialog button{font:inherit}
+[hidden]{display:none!important}
+
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;min-height:0;padding-block:64px}
+  .hero-feature{justify-self:start;width:min(100%,580px);transform:none}
+  .hero-feature .artwork{height:280px}
+  .detail-hero{grid-template-columns:1fr}
+  .detail-artwork{grid-row:1}
+  .detail-artwork .artwork{height:300px}
+  .venue-layout,.policy-layout,.ticket-layout,.seat-map-layout{grid-template-columns:1fr}
+  .policy-intro{position:static}
+  .checkout-card{position:static}
+}
+@media(max-width:620px){
+  :root{--gutter:18px}
+  .nav{min-height:66px}
+  .nav-links{gap:14px;font-size:.82rem}
+  .nav-links a:nth-child(2){display:none}
+  .nav-cta{padding:7px 11px}
+  .hero-inner{gap:35px;padding-block:54px}
+  .hero h1{max-width:none;font-size:clamp(2.45rem,10vw,3.65rem)}
+  .hero-lede{font-size:.96rem}
+  .search-panel{gap:6px;padding:7px 7px 7px 12px}
+  .search-panel button{padding:10px 12px}
+  .hero-feature{padding:10px}
+  .hero-feature .artwork{height:220px}
+  .photo-gallery-grid{grid-template-columns:1fr}
+  .photo-gallery-grid img{height:240px}
+  .feature-caption{padding:14px 3px 3px}
+  .feature-caption h2{font-size:1.1rem}
+  .section-head{display:block}
+  .directory-tools{align-items:flex-start;flex-direction:column}
+  .month-select{width:100%}
+  .event-row{grid-template-columns:76px minmax(0,1fr) 34px;gap:12px;padding:10px}
+  .event-row .artwork{height:82px}
+  .event-row .artwork .art-title{font-size:.72rem}
+  .event-row .event-price{grid-column:2;grid-row:2;text-align:left}
+  .event-price small{display:inline;margin-left:5px}
+  .event-row .row-arrow{grid-column:3;grid-row:1 / span 2;width:32px;height:32px}
+  .event-row h3{font-size:1rem}
+  .event-meta{font-size:.76rem}
+  .steps-line{grid-template-columns:1fr}
+  .step{padding:17px 0}
+  .step:not(:last-child){margin:0;border-right:0;border-bottom:1px solid #44453e}
+  .footer-row{align-items:flex-start;flex-direction:column}
+  .detail-hero{padding-bottom:30px}
+  .detail-title{font-size:clamp(2.5rem,13vw,4rem)}
+  .detail-artwork .artwork{height:230px}
+  .detail-actions{align-items:stretch;flex-direction:column}
+  .venue-visual{padding:8px 0}
+  .zone-option{padding:14px}
+  .zone-option[aria-pressed=true]{padding:13px}
+  .checkout-card{padding:17px}
+  .return-policy-banner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:380px){
+  .nav-links a:first-child{display:none}
+  .brand{font-size:1.12rem}
+  .hero h1{font-size:2.8rem}
+  .search-panel button{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#/" aria-label="TicketR หน้าแรก"><span class="brand-mark" aria-hidden="true">T</span>TicketR</a>
+    <nav class="nav-links" aria-label="เมนูหลัก">
+      <a href="#events">ค้นหาคอนเสิร์ต</a>
+      <a href="#how">วิธีใช้งาน</a>
+      <a class="nav-cta" href="#events">เลือกบัตร</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="คอนเสิร์ตที่กำลังจะมาถึง">
+          <div class="hero-slide" id="hero-slide" aria-live="polite">
+            <div class="eyebrow">UPCOMING CONCERTS · TICKETR</div>
+            <h1>คืนที่ใช่<br>เริ่มจาก <span>บัตรใบนี้</span></h1>
+            <p class="hero-lede">เลือกชมคอนเสิร์ตที่กำลังจะมาถึง</p>
+          </div>
+          <div class="hero-carousel-controls" id="hero-carousel-controls" aria-label="เลื่อนคอนเสิร์ต">
+            <button class="carousel-arrow" id="hero-previous" type="button" aria-label="คอนเสิร์ตก่อนหน้า">‹</button>
+            <div class="carousel-dots" id="hero-dots"></div>
+            <span class="carousel-position" id="hero-position" aria-live="off"></span>
+            <button class="carousel-arrow" id="hero-next" type="button" aria-label="คอนเสิร์ตถัดไป">›</button>
+          </div>
+        </div>
+        <form class="search-panel" id="search-form" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="event-search" type="search" placeholder="ค้นหาศิลปินหรือคอนเสิร์ต" aria-label="ค้นหาศิลปินหรือคอนเสิร์ต">
+          <button type="submit">ค้นหา</button>
+        </form>
+        <p class="hero-note">ดูรายละเอียดราคา สถานที่ และนโยบายคืนบัตรของแต่ละงานได้ก่อนซื้อ</p>
+      </div>
+      <div class="hero-feature" id="featured-event" aria-live="polite">
+        <div class="artwork" data-art="0" aria-hidden="true"><span class="art-disc"></span><span class="art-lines"></span><span class="art-orb"></span><span class="art-index">TICKETR / LIVE</span></div>
+        <div class="feature-caption"><div><div class="label">กำลังค้นหาอีเวนต์เด่น</div><h2>เสียงดนตรีกำลังจะเริ่ม</h2></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="events">
+    <div class="section-head">
+      <div><span class="section-kicker">THE LINEUP</span><h2>เลือกคืนที่อยากจำ</h2></div>
+      <p>เรียงตามวันแสดง ค้นหาจากชื่อศิลปินหรือสถานที่ แล้วกดเข้าไปดูรายละเอียดของงานนั้นได้เลย</p>
+    </div>
+    <div class="directory-tools">
+      <div class="result-count" id="result-count" aria-live="polite">กำลังโหลดรายการคอนเสิร์ต…</div>
+      <label>
+        <span class="sr-only">กรองตามเดือน</span>
+        <select class="month-select" id="month-filter" aria-label="กรองตามเดือน">
+          <option value="all">ทุกเดือน</option>
+        </select>
+      </label>
+    </div>
+    <div class="event-grid" id="event-grid" aria-live="polite">
+      <div class="loading">กำลังโหลดอีเวนต์จาก TicketR…</div>
+    </div>
+  </section>
+
+  <section class="section policy-section" id="policies">
+    <div class="wrap policy-layout">
+      <div class="policy-intro">
+        <span class="section-kicker">CLEAR BEFORE CHECKOUT</span>
+        <h2>รู้กติกาก่อน<br>กดจ่ายเสมอ</h2>
+        <p>ผู้จัดเป็นผู้กำหนดเงื่อนไขของแต่ละงาน TicketR จะแสดงนโยบายที่ใช้กับงานนั้นไว้ในหน้ารายละเอียด ไม่ใช้กติกาเดียวครอบทุกคอนเสิร์ต</p>
+      </div>
+      <div>
+        <div class="policy-list">
+          <article class="policy-item">
+            <div class="policy-no">01</div>
+            <div><h3>คืนบัตรตามเงื่อนไข TicketR</h3><p>สำหรับงานที่เปิดใช้ระบบคืนบัตร TicketR ระบบจะแสดงเปอร์เซ็นต์คืนเงินและวันปิดรับคืนอย่างชัดเจน ค่าเริ่มต้นคืน 80%; เงินอีก 20% ตั้งใจนำไปจ้าง Staff เพิ่มเพื่อให้หน้างานไหลลื่นขึ้น โดยผู้จัดเป็นผู้ดูแลการจัดสรรจริง</p></div>
+          </article>
+          <article class="policy-item">
+            <div class="policy-no">02</div>
+            <div><h3>เงื่อนไขอื่นตามผู้จัด</h3><p>หากงานใช้วิธีขายต่อหรือเงื่อนไขเฉพาะของผู้จัด ให้ยึดข้อกำหนดที่ผู้จัดประกาศสำหรับงานนั้น ตรวจสอบรายละเอียดก่อนซื้อทุกครั้ง</p></div>
+          </article>
+          <article class="policy-item">
+            <div class="policy-no">03</div>
+            <div><h3>ชื่อผู้เข้างานต้องตรงตามบัตร</h3><p>แต่ละงานอาจมีกติกาการระบุตัวตนต่างกัน อ่านข้อกำหนดในหน้ารายละเอียดและข้อมูลบนบัตรก่อนชำระเงิน</p></div>
+          </article>
+        </div>
+        <p class="policy-note">หมายเหตุ: ขณะนี้ระบบ checkout รองรับการซื้อและนโยบายคืนเงินของ TicketR; ตลาดกลางสำหรับลงประกาศขายต่อยังไม่เปิดใช้งาน</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="section-kicker">THREE SIMPLE STEPS</span><h2>จากค้นหา ถึงหน้าเวที</h2></div>
+        <p>เห็นข้อมูลสำคัญให้ครบก่อนซื้อ และชำระเงินในหน้าต่างเดียว</p>
+      </div>
+      <div class="steps-line">
+        <article class="step"><b>01 / DISCOVER</b><h3>หาอีเวนต์ที่ชอบ</h3><p>ค้นหาชื่อศิลปิน เลือกเดือน แล้วเปิดดูรายละเอียดวันแสดงและสถานที่</p></article>
+        <article class="step"><b>02 / CHOOSE</b><h3>เลือกโซนและอ่านกติกา</h3><p>ตรวจราคา จำนวนบัตร และเงื่อนไขคืนบัตรของผู้จัดก่อนยืนยัน</p></article>
+        <article class="step"><b>03 / CHECKOUT</b><h3>จ่ายอย่างมั่นใจ</h3><p>เลือก PromptPay QR หรือบัตรเครดิต/เดบิตใน popup ชำระเงินบนหน้านี้</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">T</span>TicketR</a>
+    <p>รายละเอียดงานและนโยบายคืนบัตรขึ้นอยู่กับผู้จัดแต่ละราย</p>
+    <p>© TicketR</p>
+  </div>
+</footer>
+
+<dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentTitle">
+  <div class="payment-inner">
+    <header class="payment-head">
+      <div><div class="eyebrow">SECURE CHECKOUT</div><h2 id="paymentTitle">ชำระเงิน</h2></div>
+      <button class="payment-close" id="closePayment" type="button" aria-label="ปิดหน้าต่างชำระเงิน">×</button>
+    </header>
+    <form id="paymentForm">
+      <section id="paymentDetails">
+        <div class="payment-summary">
+          <span class="k">คอนเสิร์ต · โซน</span><strong class="v" id="paymentEvent">กำลังตรวจสอบ...</strong>
+          <span class="k">จำนวนบัตร</span><strong class="v" id="paymentQuantity">-</strong>
+          <span class="k grand">ยอดชำระ</span><strong class="v grand" id="paymentTotal">-</strong>
+        </div>
+        <label for="buyerEmail">อีเมลสำหรับใบเสร็จและแจ้งสถานะ</label>
+        <input id="buyerEmail" type="email" autocomplete="email" maxlength="254" required>
+        <fieldset class="payment-choices">
+          <legend>เลือกวิธีชำระเงิน</legend>
+          <label class="payment-choice"><input type="radio" name="paymentMethod" value="promptpay" checked><span><b>PromptPay QR</b><small>สแกนจ่ายผ่านแอปธนาคาร</small></span></label>
+          <label class="payment-choice"><input type="radio" name="paymentMethod" value="card"><span><b>บัตรเครดิต/เดบิต</b><small>Visa และบัตรที่ Stripe รองรับ</small></span></label>
+        </fieldset>
+        <p style="margin-top:12px;color:var(--ink-soft);font-size:.82rem">ข้อมูลบัตรจะกรอกในฟอร์มเข้ารหัสของ Stripe เท่านั้น เว็บไซต์นี้ไม่รับเลขบัตรหรือ CVV</p>
+        <p class="payment-message" id="paymentMessage" role="alert" aria-live="polite"></p>
+        <button class="payment-continue" id="paymentContinue" type="submit">ดำเนินการชำระเงิน</button>
+      </section>
+      <section id="embeddedStage" hidden>
+        <div class="payment-summary"><span class="k">รายการ</span><strong class="v" id="embeddedEvent">-</strong><span class="k grand">ยอดชำระ</span><strong class="v grand" id="embeddedTotal">-</strong></div>
+        <div class="stripe-checkout" id="stripeCheckout"></div>
+        <p class="payment-message" id="embeddedMessage" role="status" aria-live="polite"></p>
+        <button class="payment-alt" id="retryEmbedded" type="button" hidden>โหลดแบบฟอร์มอีกครั้ง</button>
+      </section>
+      <section class="payment-result" id="paymentResult" hidden aria-live="polite">
+        <h3 id="paymentResultTitle"></h3><p id="paymentResultText"></p><ul id="paymentTicketList"></ul>
+        <button class="payment-alt" id="retryPaymentStatus" type="button" hidden>ตรวจสอบสถานะอีกครั้ง</button>
+        <button class="payment-continue" id="finishPayment" type="button" style="margin-top:14px">เสร็จสิ้น</button>
+      </section>
+    </form>
+  </div>
+</dialog>
+<dialog class="policy-dialog" id="policyDialog" aria-labelledby="policyDialogTitle">
+  <div class="policy-dialog-inner">
+    <header class="policy-dialog-head">
+      <div><div class="eyebrow">TICKET POLICY</div><h2 id="policyDialogTitle">นโยบายบัตร</h2></div>
+      <button class="payment-close" id="closePolicy" type="button" aria-label="ปิดนโยบายบัตร">×</button>
+    </header>
+    <p class="policy-dialog-event" id="policyDialogEvent"></p>
+    <div class="policy-detail-list" id="policyDialogContent"></div>
+    <p class="policy-dialog-note">โปรดตรวจสอบเงื่อนไขของผู้จัดก่อนชำระเงิน นโยบายอาจแตกต่างกันในแต่ละคอนเสิร์ต</p>
+  </div>
+</dialog>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+(function(){
+  "use strict";
+  var events = [];
+  var currentDetail = null;
+  var selectedZoneId = null;
+  var quantity = 1;
+  var paymentDraft = null;
+  var paymentDetails = null;
+  var activeCheckout = null;
+  var embeddedCheckout = null;
+  var paymentPollSequence = 0;
+  var paymentIdempotencyKey = null;
+  var detailSequence = 0;
+  var carouselEvents = [];
+  var carouselIndex = 0;
+  var carouselTimer = null;
+  var carouselPauseReasons = {};
+  var carouselChangeFrame = 0;
+  var currentView = "home";
+  var homeInitialized = false;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(value){ return String(value == null ? "" : value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];}); };
+  var price = function(cents){ return new Intl.NumberFormat("th-TH",{style:"currency",currency:"THB",maximumFractionDigits:0}).format(cents/100); };
+  var dateOptions = {day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Bangkok"};
+  var formatDate = function(value){ return new Intl.DateTimeFormat("th-TH",dateOptions).format(new Date(value)); };
+  var formatDateLong = function(value){ return new Intl.DateTimeFormat("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Bangkok"}).format(new Date(value)); };
+  var monthKey = function(value){
+    var parts = new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",timeZone:"Asia/Bangkok"}).formatToParts(new Date(value));
+    var year = parts.find(function(part){return part.type==="year";}).value;
+    var month = parts.find(function(part){return part.type==="month";}).value;
+    return year+"-"+month;
+  };
+  var monthLabel = function(value){ return new Intl.DateTimeFormat("th-TH",{month:"long",year:"numeric",timeZone:"Asia/Bangkok"}).format(new Date(value)); };
+  function api(path,options){
+    return fetch(path,options).then(function(response){
+      return response.json().catch(function(){return {};}).then(function(data){
+        if(!response.ok) throw new Error(data.detail || "ระบบไม่สามารถทำรายการได้");
+        return data;
+      });
+    });
+  }
+  function poster(event,large){
+    if(event.cover_image){
+      var photoAlt="ภาพบรรยากาศคอนเสิร์ต "+(event.artists&&event.artists.length?event.artists[0]:event.name);
+      return '<div class="artwork artwork-photo"><img src="'+esc(event.cover_image)+'" alt="'+esc(photoAlt)+'" loading="lazy" decoding="async"></div>';
+    }
+    var art = Math.abs(Array.from(event.id).reduce(function(seed,char){return ((seed*31)+char.charCodeAt(0))|0;},7))%4;
+    var title = (event.artists && event.artists.length ? event.artists[0] : event.name);
+    return '<div class="artwork" data-art="'+art+'" role="img" aria-label="ภาพกราฟิกประกอบอีเวนต์ '+esc(title)+'"><span class="art-disc"></span><span class="art-lines"></span><span class="art-orb"></span><span class="art-index">TICKETR / LIVE</span>'+ (large ? '<span class="art-title">'+esc(title)+'</span>' : '<span class="art-title">'+esc(title)+'</span>') +'</div>';
+  }
+  function renderEventMedia(event){
+    var gallery=(event.gallery_images||[]).filter(Boolean);
+    var gallerySection=gallery.length
+      ? '<section class="section photo-gallery-section"><div class="wrap"><div class="section-head"><div><span class="section-kicker">LIVE MOMENTS</span><h2>บรรยากาศในงาน</h2></div></div><div class="photo-gallery-grid">'+gallery.map(function(image,index){return '<figure><img src="'+esc(image)+'" alt="ภาพบรรยากาศในงาน '+esc(event.name)+' ภาพที่ '+(index+1)+'" loading="lazy" decoding="async"><figcaption>ภาพบรรยากาศในงาน</figcaption></figure>';}).join("")+'</div></div></section>'
+      : "";
+    var seatMapSection=event.seat_map_image
+      ? '<section class="section seat-map-section"><div class="wrap seat-map-layout"><div class="seat-map-copy"><span class="section-kicker">SEATING GUIDE</span><h2>แผนผังโซนบัตร</h2><p>ใช้ภาพนี้ประกอบการเลือกโซนบัตร ภาพแผนผังเป็นข้อมูลประกอบ ไม่ใช่ผังที่นั่งแบบโต้ตอบได้</p></div><div class="seat-map-frame"><a href="'+esc(event.seat_map_image)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(event.seat_map_image)+'" alt="แผนผังโซนบัตรของ '+esc(event.name)+'" loading="lazy" decoding="async"></a><p class="seat-map-caption">แตะภาพเพื่อเปิดดูขนาดเต็ม</p></div></div></section>'
+      : "";
+    var venueSection=document.querySelector(".venue-section");
+    if(venueSection) venueSection.insertAdjacentHTML("beforebegin",gallerySection+seatMapSection);
+  }
+  function openPolicyDialog(){
+    if(!currentDetail) return;
+    var event=currentDetail.event;
+    var percent=Math.round(Number(event.refund_basis_points||0)/100);
+    var cutoffDays=Number(event.return_cutoff_days);
+    var refundText=percent>0
+      ?"ยื่นคำขอคืนบัตรผ่านระบบ TicketR ได้จนถึง "+cutoffDays+" วันก่อนวันแสดง โดยคืนเงิน "+percent+"% ตามนโยบายของงานนี้"
+      :"งานนี้ไม่มีการคืนเงินผ่านระบบ TicketR โปรดตรวจสอบข้อกำหนดกับผู้จัดก่อนซื้อ";
+    var policyItems=[
+      '<article class="policy-detail-item"><h3>'+(percent>0?"การคืนบัตรและกำหนดเวลา":"การคืนบัตร")+'</h3><p>'+esc(refundText)+'</p></article>'
+    ];
+    if(percent===80){
+      policyItems.push('<article class="policy-detail-item"><h3>การจัดสรรเงินส่วนที่ไม่คืน</h3><p>เงินอีก 20% มีวัตถุประสงค์นำไปจ้าง Staff เพิ่มเพื่อให้หน้างานไหลลื่นขึ้น การจัดสรรเงินจริงดำเนินการโดยผู้จัด</p></article>');
+    }
+    policyItems.push('<article class="policy-detail-item"><h3>เงื่อนไขของผู้จัด</h3><p>ตรวจสอบข้อกำหนดการเข้างานและข้อมูลบนบัตรให้ครบก่อนชำระเงิน ชื่อผู้เข้างานต้องตรงตามข้อมูลที่ใช้ยืนยันตัวตน</p></article>');
+    $("policyDialogEvent").textContent=event.name+" · "+formatDateLong(event.starts_at);
+    $("policyDialogContent").innerHTML=policyItems.join("");
+    $("policyDialog").showModal();
+  }
+  function activatePolicyLinks(){
+    document.querySelectorAll('.detail-top a[href="#policies"], .return-policy-banner a[href="#policies"]').forEach(function(link){
+      var button=document.createElement("button");
+      button.type="button";
+      button.className=link.className;
+      button.textContent=link.textContent;
+      button.addEventListener("click",openPolicyDialog);
+      link.replaceWith(button);
+    });
+  }
+  function eventArtists(event){ return event.artists && event.artists.length ? event.artists.join(" · ") : event.category || "คอนเสิร์ต"; }
+  function upcomingEvents(){ return events.filter(function(event){return Date.parse(event.starts_at)>Date.now();}); }
+  function renderCarouselDots(){
+    $("hero-dots").innerHTML=carouselEvents.map(function(event,index){
+      return '<button class="carousel-dot" type="button" data-carousel-index="'+index+'" aria-label="ไปคอนเสิร์ต '+(index+1)+' จาก '+carouselEvents.length+': '+esc(event.name)+'" aria-current="'+(index===carouselIndex)+'"></button>';
+    }).join("");
+    $("hero-position").textContent=carouselEvents.length?String(carouselIndex+1).padStart(2,"0")+" / "+String(carouselEvents.length).padStart(2,"0"):"";
+    $("hero-previous").disabled=carouselEvents.length<2;
+    $("hero-next").disabled=carouselEvents.length<2;
+    $("hero-carousel-controls").hidden=carouselEvents.length===0;
+  }
+  function renderCarouselSlide(animate,announce){
+    if(!carouselEvents.length)return;
+    var event=carouselEvents[carouselIndex];
+    var slide=$("hero-slide");
+    if(animate){
+      slide.classList.add("is-changing");
+      window.cancelAnimationFrame(carouselChangeFrame);
+      carouselChangeFrame=window.requestAnimationFrame(function(){
+        slide.innerHTML='<div class="eyebrow">'+esc((event.featured?"FEATURED EVENT":"UPCOMING CONCERT")+' · '+String(carouselIndex+1).padStart(2,"0"))+'</div>'+
+          '<h1>'+esc(event.name)+(event.artists&&event.artists.length?'<span>'+esc(event.artists.join(" · "))+'</span>':'')+'</h1>'+
+          '<p class="hero-lede">'+esc(event.description||"ชมรายละเอียดคอนเสิร์ต สถานที่ และเงื่อนไขบัตรก่อนเลือกซื้อ")+'</p>'+
+          '<div class="hero-slide-meta"><span>'+esc(formatDate(event.starts_at))+'</span><span>'+esc(event.venue_name||"สถานที่รอยืนยัน")+'</span><span>'+esc(event.category||"คอนเสิร์ต")+'</span></div>'+
+          '<a class="hero-slide-action" href="#/events/'+encodeURIComponent(event.id)+'">ดูรายละเอียดคอนเสิร์ต <span aria-hidden="true">↗</span></a>';
+        slide.setAttribute("aria-label","คอนเสิร์ต "+(carouselIndex+1)+" จาก "+carouselEvents.length+": "+event.name);
+        slide.setAttribute("aria-live",announce?"polite":"off");
+        window.requestAnimationFrame(function(){slide.classList.remove("is-changing");});
+      });
+    }else{
+      slide.innerHTML='<div class="eyebrow">'+esc((event.featured?"FEATURED EVENT":"UPCOMING CONCERT")+' · '+String(carouselIndex+1).padStart(2,"0"))+'</div>'+
+        '<h1>'+esc(event.name)+(event.artists&&event.artists.length?'<span>'+esc(event.artists.join(" · "))+'</span>':'')+'</h1>'+
+        '<p class="hero-lede">'+esc(event.description||"ชมรายละเอียดคอนเสิร์ต สถานที่ และเงื่อนไขบัตรก่อนเลือกซื้อ")+'</p>'+
+        '<div class="hero-slide-meta"><span>'+esc(formatDate(event.starts_at))+'</span><span>'+esc(event.venue_name||"สถานที่รอยืนยัน")+'</span><span>'+esc(event.category||"คอนเสิร์ต")+'</span></div>'+
+        '<a class="hero-slide-action" href="#/events/'+encodeURIComponent(event.id)+'">ดูรายละเอียดคอนเสิร์ต <span aria-hidden="true">↗</span></a>';
+      slide.setAttribute("aria-label","คอนเสิร์ต "+(carouselIndex+1)+" จาก "+carouselEvents.length+": "+event.name);
+      slide.setAttribute("aria-live",announce?"polite":"off");
+    }
+    $("featured-event").innerHTML=poster(event,true)+'<div class="feature-caption"><div><div class="label">'+(event.featured?"FEATURED EVENT":"UPCOMING EVENT")+' · '+esc(eventArtists(event))+'</div><h2>'+esc(event.name)+'</h2><a href="#/events/'+encodeURIComponent(event.id)+'">ดูรายละเอียดงาน <span aria-hidden="true">↗</span></a></div><div class="feature-date">'+esc(formatDate(event.starts_at))+'</div></div>';
+    renderCarouselDots();
+  }
+  function moveCarousel(index,announce){
+    if(carouselEvents.length<2)return;
+    carouselIndex=(index+carouselEvents.length)%carouselEvents.length;
+    renderCarouselSlide(true,!!announce);
+  }
+  function syncCarouselTimer(){
+    if(carouselTimer){window.clearInterval(carouselTimer);carouselTimer=null;}
+    if(carouselEvents.length<2||Object.keys(carouselPauseReasons).some(function(reason){return carouselPauseReasons[reason];})||
+       window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    carouselTimer=window.setInterval(function(){moveCarousel(carouselIndex+1,false);},6500);
+  }
+  function renderFeatured(){
+    carouselEvents=upcomingEvents().sort(function(a,b){return Date.parse(a.starts_at)-Date.parse(b.starts_at);});
+    if(!carouselEvents.length){
+      $("hero-slide").innerHTML='<div class="eyebrow">LIVE STARTS HERE · TICKETR</div><h1>คืนที่ใช่<br>เริ่มจาก <span>บัตรใบนี้</span></h1><p class="hero-lede">กำลังรอคอนเสิร์ตที่กำลังจะมาถึง</p>';
+      $("featured-event").hidden=true;
+      $("hero-carousel-controls").hidden=true;
+      return;
+    }
+    var featuredIndex=carouselEvents.findIndex(function(event){return event.featured;});
+    carouselIndex=featuredIndex===-1?0:featuredIndex;
+    $("featured-event").hidden=false;
+    renderCarouselSlide(false);
+    syncCarouselTimer();
+  }
+  function monthOptions(){
+    var select = $("month-filter"), current = select.value || "all";
+    var months = Array.from(new Set(upcomingEvents().map(function(event){return monthKey(event.starts_at);}))).sort();
+    select.innerHTML = '<option value="all">ทุกเดือน</option>'+months.map(function(month){
+      var event = upcomingEvents().find(function(item){return monthKey(item.starts_at)===month;});
+      return '<option value="'+esc(month)+'">'+esc(monthLabel(event.starts_at))+'</option>';
+    }).join("");
+    if(months.indexOf(current)!==-1) select.value=current;
+  }
+  function eventCard(event){
+    var available = Number(event.available_tickets) || 0;
+    var cheapest = event.min_price_cents == null ? "ดูราคา" : "เริ่ม "+price(event.min_price_cents);
+    var venue = event.venue_name || "สถานที่รอยืนยัน";
+    return '<a class="event-row" href="#/events/'+encodeURIComponent(event.id)+'">'+poster(event,false)+'<div><div class="event-date">'+esc(formatDate(event.starts_at))+'</div><h3>'+esc(event.name)+(event.featured?'<span class="event-tag">แนะนำ</span>':'')+'</h3><div class="event-meta">'+esc(eventArtists(event))+' · '+esc(venue)+'</div></div><div class="event-price">'+esc(cheapest)+'<small>'+(available ? available.toLocaleString("th-TH")+" ใบที่ยังว่าง" : "ตรวจสอบโซน")+'</small></div><span class="row-arrow" aria-hidden="true">↗</span></a>';
+  }
+  function renderDirectory(){
+    var query = $("event-search").value.trim().toLocaleLowerCase("th");
+    var month = $("month-filter").value;
+    var filtered = upcomingEvents().filter(function(event){
+      var haystack = [event.name,event.category,event.venue_name].concat(event.artists || []).join(" ").toLocaleLowerCase("th");
+      return (!query || haystack.indexOf(query)!==-1) && (month==="all" || monthKey(event.starts_at)===month);
+    });
+    $("result-count").textContent = filtered.length ? filtered.length+" อีเวนต์ที่กำลังจะมาถึง" : "ไม่พบอีเวนต์ที่ตรงกับการค้นหา";
+    if(!filtered.length){
+      $("event-grid").innerHTML = '<div class="empty-state">ยังไม่พบคอนเสิร์ต ลองเปลี่ยนคำค้นหาหรือเลือกทุกเดือน</div>';
+      return;
+    }
+    var groups = [];
+    filtered.forEach(function(event){
+      var key=monthKey(event.starts_at), group=groups.find(function(item){return item.key===key;});
+      if(!group){group={key:key,events:[]};groups.push(group);}
+      group.events.push(event);
+    });
+    $("event-grid").innerHTML = groups.map(function(group){
+      var first=group.events[0];
+      return '<section aria-label="คอนเสิร์ตเดือน '+esc(monthLabel(first.starts_at))+'"><h3 style="margin:5px 0 12px;font-size:.96rem;color:var(--ink-soft)">'+esc(monthLabel(first.starts_at))+'</h3><div class="event-grid">'+group.events.map(eventCard).join("")+'</div></section>';
+    }).join("");
+  }
+  function showDirectoryError(error){
+    $("result-count").textContent = "โหลดรายการคอนเสิร์ตไม่สำเร็จ";
+    $("event-grid").innerHTML = '<div class="empty-state error-state"><p>'+esc(error.message)+'</p><button class="button-secondary" id="retryEvents" type="button" style="margin-top:12px">ลองอีกครั้ง</button></div>';
+    $("retryEvents").addEventListener("click",loadEvents);
+  }
+  async function loadEvents(){
+    $("result-count").textContent="กำลังโหลดรายการคอนเสิร์ต…";
+    $("event-grid").innerHTML='<div class="loading">กำลังโหลดอีเวนต์จาก TicketR…</div>';
+    try{
+      var result=await api("/api/events");
+      if(!Array.isArray(result)) throw new Error("รูปแบบรายการอีเวนต์ไม่ถูกต้อง");
+      events=result;
+      renderFeatured();monthOptions();renderDirectory();
+    }catch(error){console.error("Could not load the event directory.",error);showDirectoryError(error);}
+  }
+  function zoneMarkup(zone,chosen,disabled){
+    return '<button class="zone-option" type="button" data-zone="'+esc(zone.id)+'" aria-pressed="'+(chosen===zone.id)+'" '+(disabled||Number(zone.available)<1?"disabled":"")+'><span><strong>'+esc(zone.name)+'</strong><small>'+(Number(zone.available)>0?"เหลือ "+Number(zone.available).toLocaleString("th-TH")+" ใบ":"บัตรหมด")+'</small></span><span class="zone-price">'+esc(price(zone.price_cents))+'<small> / ใบ</small></span></button>';
+  }
+  function venueGraphic(model){
+    var building = model==="rajmangala"
+      ? '<path d="M92 252 126 133l83-45 109 1 77 44 31 119-50 37H144z" fill="#d55a44" stroke="#f08a70" stroke-width="2"/><path d="m126 133 83-45 109 1-27 79-102 5z" fill="#f3a277"/><path d="m189 173 102-5 75 84-74 36-96-19z" fill="#ac3e35"/><path d="M145 218h42v42h-42zm215 2h41v40h-41z" fill="#201f1b" opacity=".8"/>'
+      : model==="impact"
+      ? '<path d="m91 238 48-114 198-41 95 92 19 90-59 31H148z" fill="#d55a44" stroke="#f08a70" stroke-width="2"/><path d="m139 124 198-41 95 92-206 43z" fill="#f3a277"/><path d="m226 218 206-43 19 90-59 31-179 20z" fill="#ac3e35"/><path d="m181 143 154-31 50 49-157 32z" fill="#292923"/>'
+      : '<path d="m91 238 48-114 198-41 95 92 19 90-59 31H148z" fill="#d55a44" stroke="#f08a70" stroke-width="2"/><path d="m139 124 198-41 95 92-206 43z" fill="#f3a277"/><path d="m226 218 206-43 19 90-59 31-179 20z" fill="#ac3e35"/><path d="m181 143 154-31 50 49-157 32z" fill="#292923"/>';
+    return '<svg viewBox="0 0 560 390" role="img" aria-label="ภาพจำลองเชิงสามมิติของ '+esc(model==="rajmangala"?"สนามกีฬา":model==="impact"?"อิมแพ็ค อารีน่า":"อารีน่า")+'"><defs><linearGradient id="venueTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8c899"/><stop offset="1" stop-color="#c8624d"/></linearGradient><linearGradient id="venueField" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#577968"/><stop offset="1" stop-color="#283d38"/></linearGradient></defs><ellipse cx="282" cy="319" rx="211" ry="36" fill="#070807" opacity=".5"/><path d="m92 248 47-3 50 34 171 9 56-28 34 4-6 34-56 34-202-3-93-42z" fill="#782f2d"/>'+building+'<path d="m229 201 107-20 62 37-107 22z" fill="url(#venueField)" stroke="#d8b27f" stroke-width="2"/><path d="m250 208 74-13 43 23-72 15z" fill="none" stroke="#f3ead4" stroke-width="1.5"/><path d="m289 203 4 25m-39-10 75-14" stroke="#f3ead4" stroke-width="1.2" opacity=".75"/><path d="m199 110 6 50m133-70 3 68m82 8 7 47" stroke="#ffd59f" stroke-width="4" opacity=".65"/><circle cx="205" cy="158" r="5" fill="#fff1d2"/><circle cx="338" cy="156" r="5" fill="#fff1d2"/><circle cx="423" cy="211" r="5" fill="#fff1d2"/><path d="m208 164 30 55m100-57-14 40m101 14-30 6" stroke="#ffd59f" stroke-width="2" opacity=".16"/></svg>';
+  }
+  function renderDetail(eventId){
+    var request=++detailSequence;
+    $("app").innerHTML='<div class="wrap loading" role="status">กำลังโหลดรายละเอียดอีเวนต์…</div>';
+    api("/api/events/"+encodeURIComponent(eventId)).then(function(result){
+      if(request!==detailSequence || location.hash!=="#/events/"+encodeURIComponent(eventId)) return;
+      currentDetail=result;
+      selectedZoneId=null;quantity=1;
+      renderEventDetail(result);
+    }).catch(function(error){
+      if(request!==detailSequence) return;
+      console.error("Could not load event details.",error);
+      $("app").innerHTML='<section class="section wrap"><a class="back-link" href="#/">← กลับไปหน้าค้นหา</a><div class="empty-state error-state"><h2>เปิดรายละเอียดงานไม่ได้</h2><p style="margin-top:10px">'+esc(error.message)+'</p></div></section>';
+    });
+  }
+  function renderEventDetail(result){
+    var event=result.event,zones=result.zones||[];
+    var model=event.venue_model||"arena";
+    var past=Date.parse(event.starts_at)<=Date.now();
+    var percent=Math.round(Number(event.refund_basis_points||0)/100);
+    var artists=eventArtists(event);
+    var venueName=event.venue_name||"สถานที่รอยืนยัน";
+    var zoneContent=zones.length?zones.map(function(zone){return zoneMarkup(zone,null,past);}).join(""):'<div class="zone-empty">ผู้จัดยังไม่ได้เพิ่มโซนบัตร</div>';
+    var policyExplanation=percent===80
+      ?"รับคืนบัตรถึง "+Number(event.return_cutoff_days)+" วันก่อนวันแสดง เงินอีก 20% นำไปจ้าง Staff เพิ่มเพื่อให้หน้างานไหลลื่นขึ้น (การจัดสรรเงินจริงดำเนินการโดยผู้จัด)"
+      :"รับคืนบัตรถึง "+Number(event.return_cutoff_days)+" วันก่อนวันแสดง ตามเงื่อนไขของผู้จัด";
+    $("app").innerHTML='<section class="detail-top wrap"><a class="back-link" href="#/">← กลับไปหน้าคอนเสิร์ต</a><div class="detail-hero"><div><span class="section-kicker">'+esc(event.category||"CONCERT")+(event.featured?" · FEATURED":"")+'</span><h1 class="detail-title">'+esc(event.name)+'</h1><div class="detail-meta"><span class="detail-chip">'+esc(formatDateLong(event.starts_at))+'</span><span class="detail-chip">'+esc(venueName)+'</span><span class="detail-chip">'+esc(artists)+'</span></div><p class="detail-description">'+esc(event.description||"ดูรายละเอียดสถานที่ โซนบัตร และเงื่อนไขของผู้จัดก่อนเลือกซื้อ")+'</p><div class="detail-actions"><a class="button-primary" href="#zones">'+(past?"ดูรายละเอียดงาน":"เลือกโซนบัตร")+'</a><a class="button-secondary" href="#policies">อ่านนโยบายบัตร</a></div></div><div class="detail-artwork">'+poster(event,true)+'</div></div></section><section class="section venue-section"><div class="wrap venue-layout"><div class="venue-copy"><span class="section-kicker">THE VENUE</span><h2>เห็นภาพ<br>ก่อนถึงหน้างาน</h2><div class="venue-name">'+esc(venueName)+'</div><div class="venue-caption">ภาพจำลองเชิงสามมิติประกอบการแนะนำสถานที่ ไม่ใช่ผังที่นั่งตามสเกล</div><p>เลือกโซนจากรายการด้านล่างเพื่อดูราคาและจำนวนบัตรที่ยังว่าง ข้อมูลโซนและสต็อกมาจากระบบของงานนี้</p><div class="venue-controls"><button type="button" id="rotate-venue" aria-pressed="false">เปลี่ยนมุมมอง</button><span>แตะเพื่อหมุนภาพ</span></div></div><div><div class="venue-visual"><div class="venue-model" id="venue-model">'+venueGraphic(model)+'</div></div><div class="venue-legend"><span><i class="legend-dot" style="--dot:#d55a44"></i>อัฒจันทร์</span><span><i class="legend-dot" style="--dot:#577968"></i>พื้นที่การแสดง</span><span><i class="legend-dot" style="--dot:#f3a277"></i>โครงสร้างสถานที่</span></div></div></div></section><section class="section ticket-section" id="zones"><div class="wrap"><div class="section-head"><div><span class="section-kicker">TICKETS & POLICY</span><h2>เลือกโซนของคุณ</h2></div><p>ตรวจชื่อโซน ราคา และจำนวนบัตรคงเหลือจากข้อมูลล่าสุดก่อนชำระเงิน</p></div><div class="ticket-layout"><div><div class="zone-list" id="zone-list">'+zoneContent+'</div><div class="return-policy-banner"><p><strong>'+ (percent>0?"คืนเงิน "+percent+"%":"ไม่มีนโยบายคืนเงินในระบบ TicketR")+'</strong><br>'+(percent>0?policyExplanation:"โปรดตรวจสอบเงื่อนไขการยกเลิกกับผู้จัดก่อนซื้อ")+'</p><a class="button-secondary" href="#policies">รายละเอียดนโยบาย</a></div></div><form class="checkout-card" id="buyForm" novalidate><h3>บัตรของคุณ</h3><p class="checkout-help">เลือกโซนก่อน แล้วกรอกชื่อผู้เข้างาน</p><div class="selected-zone" id="selected-zone">ยังไม่ได้เลือกโซน</div><div class="quantity-row"><span>จำนวนบัตร</span><button type="button" id="quantity-minus" aria-label="ลดจำนวนบัตร">−</button><output id="quantity-value">1</output><button type="button" id="quantity-plus" aria-label="เพิ่มจำนวนบัตร">+</button></div><div class="attendee-fields" id="attendee-fields"></div><div class="checkout-summary"><div class="summary-row"><span>ยอดรวม</span><strong id="checkout-total">'+price(0)+'</strong></div><div class="summary-row total"><span>คืนได้โดยประมาณ</span><span id="checkout-refund">'+price(0)+'</span></div></div><p class="refund-note" id="refund-description">เลือกโซนเพื่อดูนโยบายคืนบัตรของงานนี้</p><label class="policy-agree"><input type="checkbox" id="agree-rules"><span id="agree-copy">ฉันได้อ่านและยอมรับข้อกำหนดของผู้จัดสำหรับคอนเสิร์ตนี้</span></label><p class="checkout-error" id="buy-message" role="alert" aria-live="polite"></p><button class="checkout-submit" id="buy-submit" type="submit" disabled>'+(past?"งานนี้ผ่านวันแสดงแล้ว":"ซื้อบัตร")+'</button></form></div></div></section>';
+    renderEventMedia(event);
+    activatePolicyLinks();
+    renderPurchaseForm();
+    $("zone-list").addEventListener("click",function(eventClick){
+      var button=eventClick.target.closest("[data-zone]");
+      if(!button || button.disabled) return;
+      selectedZoneId=button.getAttribute("data-zone");
+      renderPurchaseForm();
+    });
+    $("quantity-minus").addEventListener("click",function(){if(quantity>1){quantity--;renderPurchaseForm();}});
+    $("quantity-plus").addEventListener("click",function(){if(quantity<4){quantity++;renderPurchaseForm();}});
+    $("buyForm").addEventListener("submit",submitOrder);
+    $("rotate-venue").addEventListener("click",function(){
+      var modelElement=$("venue-model"),rotated=modelElement.classList.toggle("is-rotated");
+      $("rotate-venue").setAttribute("aria-pressed",String(rotated));
+    });
+    var visual=$("venue-model"),visualParent=visual.parentElement;
+    visualParent.addEventListener("pointermove",function(eventMove){
+      if(eventMove.pointerType!=="mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var bounds=visualParent.getBoundingClientRect();
+      visual.style.setProperty("--tilt-y",(((eventMove.clientX-bounds.left)/bounds.width)-.5)*7+"deg");
+      visual.style.setProperty("--tilt-x",(.5-(eventMove.clientY-bounds.top)/bounds.height)*5+"deg");
+    });
+    visualParent.addEventListener("pointerleave",function(){
+      visual.style.removeProperty("--tilt-x");visual.style.removeProperty("--tilt-y");
+    });
+  }
+  function selectedZone(){
+    if(!currentDetail || !selectedZoneId) return null;
+    return currentDetail.zones.find(function(zone){return zone.id===selectedZoneId;})||null;
+  }
+  function renderPurchaseForm(){
+    if(!currentDetail) return;
+    var event=currentDetail.event,zone=selectedZone(),percent=Number(event.refund_basis_points||0)/100;
+    document.querySelectorAll(".zone-option").forEach(function(button){
+      button.setAttribute("aria-pressed",String(button.getAttribute("data-zone")===selectedZoneId));
+    });
+    $("selected-zone").textContent=zone?zone.name+" · "+price(zone.price_cents)+" / ใบ":"ยังไม่ได้เลือกโซน";
+    $("quantity-value").textContent=quantity;
+    var oldValues=Array.from(document.querySelectorAll("#attendee-fields input")).map(function(input){return input.value;});
+    $("attendee-fields").innerHTML=zone?Array.from({length:quantity},function(_,index){
+      return '<div><label for="attendee-'+index+'">ชื่อ-นามสกุลผู้เข้างาน '+(index+1)+'</label><input id="attendee-'+index+'" type="text" autocomplete="name" maxlength="160" placeholder="ตามเอกสารประจำตัว" value="'+esc(oldValues[index]||"")+'"></div>';
+    }).join(""):"";
+    var total=zone?zone.price_cents*quantity:0;
+    $("checkout-total").textContent=price(total);
+    $("checkout-refund").textContent=price(Math.round(total*percent/100));
+    $("refund-description").textContent=percent>0
+      ?(percent===80?"คืนเงิน 80% เมื่อยื่นคำขอก่อนวันแสดง "+Number(event.return_cutoff_days)+" วัน · เงินอีก 20% นำไปจ้าง Staff เพิ่มตามนโยบายผู้จัด":"คืนเงิน "+percent+"% เมื่อยื่นคำขอก่อนวันแสดง "+Number(event.return_cutoff_days)+" วัน")
+      :"ไม่พบการคืนเงินผ่านระบบ TicketR สำหรับงานนี้ โปรดตรวจสอบข้อกำหนดกับผู้จัด";
+    $("agree-copy").textContent=percent>0
+      ?"ฉันอ่านแล้วและยอมรับกติกาของผู้จัด รวมถึงกำหนดคืนบัตร "+Number(event.return_cutoff_days)+" วันก่อนงาน"
+      :"ฉันอ่านและยอมรับข้อกำหนดของผู้จัดสำหรับคอนเสิร์ตนี้";
+    $("buy-submit").disabled=!zone || Date.parse(event.starts_at)<=Date.now();
+    $("quantity-minus").disabled=quantity<=1;
+    $("quantity-plus").disabled=quantity>=4;
+    $("attendee-fields").oninput=function(){ $("buy-message").textContent=""; };
+    $("agree-rules").onchange=function(){ $("buy-message").textContent=""; };
+  }
+  function setPaymentView(view){
+    $("paymentDetails").hidden=view!=="details";
+    $("embeddedStage").hidden=view!=="embedded";
+    $("paymentResult").hidden=view!=="result";
+  }
+  function openPaymentDialog(){
+    var selected=paymentDraft && currentDetail && currentDetail.zones.find(function(zone){return zone.id===paymentDraft.zoneId;});
+    $("paymentEvent").textContent=currentDetail.event.name+" · "+(selected?selected.name:"");
+    $("paymentQuantity").textContent=paymentDraft.names.length+" ใบ";
+    $("paymentTotal").textContent="กำลังตรวจสอบ...";
+    $("paymentMessage").textContent="กำลังตรวจสอบราคาและจำนวนบัตร...";
+    $("paymentContinue").disabled=true;
+    $("buyerEmail").value="";
+    setPaymentView("details");
+    $("paymentDialog").showModal();
+    api("/api/events/"+encodeURIComponent(paymentDraft.eventId)).then(function(details){
+      var serverZone=details.zones.find(function(zone){return zone.id===paymentDraft.zoneId;});
+      if(!serverZone) throw new Error("โซนนี้ไม่มีในรายการขายจริง");
+      if(Date.parse(details.event.starts_at)<=Date.now()) throw new Error("คอนเสิร์ตนี้ผ่านวันแสดงแล้ว");
+      if(serverZone.available<paymentDraft.names.length) throw new Error("บัตรโซนนี้เหลือไม่พอตามจำนวนที่เลือก");
+      paymentDetails={event:details.event,zone:serverZone};
+      $("paymentEvent").textContent=details.event.name+" · "+serverZone.name;
+      $("paymentTotal").textContent=price(serverZone.price_cents*paymentDraft.names.length);
+      $("paymentMessage").textContent="";
+      $("paymentContinue").disabled=false;
+    }).catch(function(error){paymentDetails=null;$("paymentMessage").textContent=error.message;});
+  }
+  function renderPaymentResult(title,message,tickets){
+    setPaymentView("result");
+    $("paymentResultTitle").textContent=title;
+    $("paymentResultText").textContent=message;
+    $("retryPaymentStatus").hidden=true;
+    $("paymentTicketList").replaceChildren();
+    (tickets||[]).forEach(function(ticket){
+      var item=document.createElement("li");item.textContent=ticket.attendee_name+" · "+ticket.id;$("paymentTicketList").append(item);
+    });
+    $("paymentTicketList").hidden=!tickets||!tickets.length;
+  }
+  function randomPaymentKey(){
+    var bytes=new Uint8Array(32);window.crypto.getRandomValues(bytes);
+    return Array.from(bytes).map(function(byte){return byte.toString(16).padStart(2,"0");}).join("");
+  }
+  function clearPaymentAccess(){
+    try{sessionStorage.removeItem("ticket-access-token");sessionStorage.removeItem("ticket-checkout-id");}
+    catch(error){console.error("Unable to clear checkout access data.",error);}
+  }
+  function pollCheckout(sessionId,accessToken,attempt,sequence){
+    var currentAttempt=attempt||0,currentSequence=sequence||++paymentPollSequence;
+    api("/api/checkouts/by-session/"+encodeURIComponent(sessionId),{headers:{"Authorization":"Bearer "+accessToken}}).then(function(result){
+      if(currentSequence!==paymentPollSequence) return;
+      if(result.status==="paid"){renderPaymentResult("ชำระเงินสำเร็จ","ออกบัตรแล้ว เก็บหมายเลขบัตรนี้ไว้",result.tickets);clearPaymentAccess();return;}
+      if(result.status==="failed"||result.status==="expired"){renderPaymentResult("ชำระเงินไม่สำเร็จ","รายการหมดอายุหรือไม่พบการชำระเงินสำเร็จ จึงยังไม่มีการออกบัตร");clearPaymentAccess();activeCheckout=null;return;}
+      setPaymentView("result");$("paymentResultTitle").textContent="กำลังตรวจสอบการชำระเงิน";
+      $("paymentResultText").textContent=currentAttempt<29?"รอการยืนยันจาก Stripe ก่อนออกบัตร…":"ระบบยังไม่ได้รับการยืนยัน สามารถกดตรวจสอบอีกครั้งได้";
+      $("paymentTicketList").replaceChildren();$("paymentTicketList").hidden=true;
+      if(currentAttempt<29)setTimeout(function(){pollCheckout(sessionId,accessToken,currentAttempt+1,currentSequence);},2000);
+      else $("retryPaymentStatus").hidden=false;
+    }).catch(function(error){
+      if(currentSequence!==paymentPollSequence)return;
+      renderPaymentResult("ตรวจสอบสถานะไม่ได้",error.message);$("retryPaymentStatus").hidden=false;
+    });
+  }
+  async function mountEmbeddedCheckout(){
+    if(!activeCheckout)return;
+    setPaymentView("embedded");
+    $("embeddedEvent").textContent=$("paymentEvent").textContent;
+    $("embeddedTotal").textContent=$("paymentTotal").textContent;
+    $("embeddedMessage").textContent="";
+    if(!window.Stripe){$("embeddedMessage").textContent="โหลดหน้าชำระเงินไม่สำเร็จ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง";$("retryEmbedded").hidden=false;return;}
+    try{
+      if(!embeddedCheckout){
+        var stripe=window.Stripe(activeCheckout.publishable_key);
+        embeddedCheckout=await stripe.createEmbeddedCheckoutPage({
+          fetchClientSecret:function(){return Promise.resolve(activeCheckout.checkout_client_secret);},
+          onComplete:function(){renderPaymentResult("กำลังตรวจสอบการชำระเงิน","รอการยืนยันจาก Stripe ก่อนออกบัตร…");pollCheckout(activeCheckout.session_id,activeCheckout.access_token);}
+        });
+      }
+      embeddedCheckout.mount("#stripeCheckout");$("retryEmbedded").hidden=true;
+    }catch(error){console.error("Unable to mount embedded Stripe Checkout.",error);$("embeddedMessage").textContent="เปิดแบบฟอร์มชำระเงินไม่สำเร็จ กรุณาปิด popup แล้วลองเปิดใหม่";$("retryEmbedded").hidden=false;}
+  }
+  function checkPaymentReturn(){
+    var params=new URLSearchParams(location.search);
+    if(params.get("payment")!=="success")return;
+    var sessionId=params.get("session_id"),accessToken;
+    try{accessToken=sessionStorage.getItem("ticket-access-token");}
+    catch(error){console.error("Unable to read checkout access data after returning from payment.",error);}
+    if(history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
+    $("paymentDialog").showModal();
+    if(!sessionId||!accessToken){renderPaymentResult("ไม่พบข้อมูลคำสั่งซื้อ","กลับจากการชำระเงินแล้ว แต่ตรวจสอบสถานะไม่ได้ กรุณาติดต่อผู้จัด");return;}
+    renderPaymentResult("กำลังตรวจสอบการชำระเงิน","รอการยืนยันจาก Stripe ก่อนออกบัตร…");
+    pollCheckout(sessionId,accessToken);
+  }
+  async function submitOrder(event){
+    event.preventDefault();
+    var zone=selectedZone(),message=$("buy-message");
+    if(!zone){message.textContent="เลือกโซนก่อน";return;}
+    var names=Array.from(document.querySelectorAll("#attendee-fields input")).map(function(input){return input.value.trim();});
+    var invalid=names.findIndex(function(name){return name.split(/\s+/).length<2;});
+    if(invalid!==-1){message.textContent="กรอกชื่อและนามสกุลให้ครบ (ผู้เข้างานคนที่ "+(invalid+1)+")";$("attendee-"+invalid).focus();return;}
+    if(!$("agree-rules").checked){message.textContent="กรุณายอมรับข้อกำหนดของผู้จัดก่อน";return;}
+    if(location.protocol!=="http:"&&location.protocol!=="https:"){message.textContent="เปิดเว็บไซต์ผ่านเซิร์ฟเวอร์ก่อนซื้อ ไม่สามารถชำระเงินจริงจากไฟล์ที่เปิดโดยตรงได้";return;}
+    paymentDraft={eventId:currentDetail.event.id,zoneId:zone.id,names:names};paymentIdempotencyKey=null;message.textContent="";
+    openPaymentDialog();
+  }
+  function handleRoute(){
+    var match=location.hash.match(/^#\/events\/([a-zA-Z0-9_-]+)$/);
+    if(match){currentView="detail";carouselPauseReasons.detail=true;syncCarouselTimer();renderDetail(decodeURIComponent(match[1]));return;}
+    var section=location.hash && location.hash!=="#" && location.hash!=="#/" ? location.hash.slice(1) : "";
+    if(section && ((currentView==="home" && homeInitialized) || (currentView==="detail" && document.getElementById(section)))) return;
+    detailSequence++;
+    currentView="home";
+    carouselPauseReasons.detail=false;
+    homeInitialized=true;
+    $("app").innerHTML=document.getElementById("home-template").innerHTML;
+    loadEvents();
+    bindSearch();
+    if(section) requestAnimationFrame(function(){
+      var target=document.getElementById(section);
+      if(target)target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+  }
+  document.addEventListener("click",function(event){
+    var link=event.target.closest('a[href^="#"]');
+    if(!link)return;
+    var target=link.getAttribute("href").slice(1);
+    if(!target||target.charAt(0)==="/"||document.getElementById(target)||currentView!=="detail")return;
+    event.preventDefault();
+    history.pushState(null,"",location.pathname+"#/");
+    handleRoute();
+    requestAnimationFrame(function(){
+      var section=document.getElementById(target);
+      if(section)section.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      history.replaceState(null,"",location.pathname+"#/");
+    });
+  });
+  function bindSearch(){
+    $("search-form").addEventListener("submit",function(event){event.preventDefault();$("events").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});renderDirectory();});
+    $("event-search").addEventListener("input",renderDirectory);
+    $("month-filter").addEventListener("change",renderDirectory);
+    $("hero-carousel-controls").addEventListener("click",function(event){
+      var dot=event.target.closest("[data-carousel-index]");
+      if(dot)moveCarousel(Number(dot.getAttribute("data-carousel-index")),true);
+      else if(event.target.closest("#hero-previous"))moveCarousel(carouselIndex-1,true);
+      else if(event.target.closest("#hero-next"))moveCarousel(carouselIndex+1,true);
+      syncCarouselTimer();
+    });
+    $("hero-carousel").addEventListener("mouseenter",function(){carouselPauseReasons.hover=true;syncCarouselTimer();});
+    $("hero-carousel").addEventListener("mouseleave",function(){carouselPauseReasons.hover=false;syncCarouselTimer();});
+    $("hero-carousel").addEventListener("focusin",function(){carouselPauseReasons.focus=true;syncCarouselTimer();});
+    $("hero-carousel").addEventListener("focusout",function(event){
+      if(!event.currentTarget.contains(event.relatedTarget)){carouselPauseReasons.focus=false;syncCarouselTimer();}
+    });
+  }
+  document.addEventListener("visibilitychange",function(){
+    carouselPauseReasons.hidden=document.hidden;
+    syncCarouselTimer();
+  });
+  $("paymentDialog").addEventListener("close",function(){
+    if(embeddedCheckout&&activeCheckout){try{embeddedCheckout.unmount();}catch(error){console.error("Unable to unmount embedded checkout.",error);}}
+  });
+  $("closePolicy").addEventListener("click",function(){$("policyDialog").close();});
+  $("policyDialog").addEventListener("click",function(event){
+    if(event.target===$("policyDialog"))$("policyDialog").close();
+  });
+  $("closePayment").addEventListener("click",function(){$("paymentDialog").close();});
+  $("finishPayment").addEventListener("click",function(){
+    $("paymentDialog").close();paymentDraft=null;paymentDetails=null;activeCheckout=null;embeddedCheckout=null;paymentIdempotencyKey=null;
+    var submit=$("buy-submit");if(submit)submit.disabled=!selectedZone();
+  });
+  $("retryPaymentStatus").addEventListener("click",function(){if(activeCheckout)pollCheckout(activeCheckout.session_id,activeCheckout.access_token);});
+  $("retryEmbedded").addEventListener("click",mountEmbeddedCheckout);
+  $("paymentForm").addEventListener("submit",async function(event){
+    event.preventDefault();
+    if(activeCheckout){mountEmbeddedCheckout();return;}
+    if(!$("paymentForm").reportValidity()||!paymentDraft||!paymentDetails)return;
+    var method=document.querySelector('input[name="paymentMethod"]:checked');
+    if(!method)return;
+    if(!paymentIdempotencyKey)paymentIdempotencyKey=randomPaymentKey();
+    $("paymentContinue").disabled=true;$("paymentMessage").textContent="กำลังเตรียมการชำระเงิน…";
+    try{
+      var result=await api("/api/events/"+encodeURIComponent(paymentDraft.eventId)+"/orders",{
+        method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":paymentIdempotencyKey},
+        body:JSON.stringify({zone_id:paymentDraft.zoneId,names:paymentDraft.names,accepted_rules:true,payment_method:method.value,customer_email:$("buyerEmail").value.trim()})
+      });
+      if(result.mode==="demo"){renderPaymentResult("สร้างรายการเดโมแล้ว","โหมดเดโมไม่มีการตัดเงินจริง และบัตรนี้ใช้เข้างานจริงไม่ได้",result.tickets);return;}
+      if(!result.checkout_client_secret||!result.publishable_key||!result.session_id)throw new Error("ไม่ได้รับข้อมูลสำหรับเปิดแบบฟอร์มชำระเงิน");
+      activeCheckout=Object.assign({},result,{access_token:result.access_token});
+      try{sessionStorage.setItem("ticket-access-token",result.access_token);sessionStorage.setItem("ticket-checkout-id",result.checkout_id);}
+      catch(storageError){activeCheckout=null;throw new Error("เบราว์เซอร์บันทึกสถานะคำสั่งซื้อไม่ได้ กรุณาเปิดใช้ session storage แล้วลองอีกครั้ง");}
+      $("embeddedEvent").textContent=$("paymentEvent").textContent;$("embeddedTotal").textContent=$("paymentTotal").textContent;
+      await mountEmbeddedCheckout();
+    }catch(error){console.error("Payment checkout could not be started.",error);$("paymentMessage").textContent=error.message;$("paymentContinue").disabled=false;}
+  });
+  var homeTemplate=document.createElement("template");
+  homeTemplate.id="home-template";
+  homeTemplate.innerHTML=$("app").innerHTML;
+  document.body.append(homeTemplate);
+  window.addEventListener("hashchange",handleRoute);
+  handleRoute();
+  checkPaymentReturn();
+})();
+</script>
+</body>
+</html>

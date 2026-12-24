@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ticketref
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: staging
+      - key: TICKET_PAYMENT_MODE
+        value: demo
+      - key: TICKET_ADMIN_TOKEN
+        generateValue: true
+      - key: TICKET_DB_PATH
+        value: /tmp/ticket-return.sqlite3
