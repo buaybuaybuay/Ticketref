@@ -51,7 +51,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .site-header{position:relative;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 1.26rem Manrope,sans-serif;letter-spacing:-.055em}
-.brand-mark{width:32px;height:32px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:10px;font:800 1rem Manrope,sans-serif;transform:rotate(-5deg)}
+.brand-mark{width:42px;height:32px;display:block;object-fit:contain}
 .nav-links{display:flex;align-items:center;gap:clamp(16px,3vw,38px);font-size:.92rem}
 .nav-links a{text-decoration:none;color:var(--ink-soft)}
 .nav-links a:hover{color:var(--accent-dark)}
@@ -351,7 +351,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <body>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="#/" aria-label="TicketR หน้าแรก"><span class="brand-mark" aria-hidden="true">T</span>TicketR</a>
+    <a class="brand" href="#/" aria-label="TicketR หน้าแรก"><img class="brand-mark" src="/assets/Ticket.png" alt="" aria-hidden="true">TicketR</a>
     <nav class="nav-links" aria-label="เมนูหลัก">
       <a href="#events">ค้นหาคอนเสิร์ต</a>
       <a href="#how">วิธีใช้งาน</a>
@@ -454,7 +454,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">T</span>TicketR</a>
+    <a class="brand" href="#/"><img class="brand-mark" src="/assets/Ticket.png" alt="" aria-hidden="true">TicketR</a>
     <p>รายละเอียดงานและนโยบายคืนบัตรขึ้นอยู่กับผู้จัดแต่ละราย</p>
     <p>© TicketR</p>
   </div>
